@@ -1,0 +1,33 @@
+name: Flatpak
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-5.15-25.08
+      options: --privileged
+    permissions:
+      contents: write   # to attach the bundle to a release on tag pushes
+    steps:
+      - uses: actions/checkout@v4
+
+      # Builds the app (running the unit tests on the way) and uploads
+      # keyboard-cleaner.flatpak as a workflow artifact.
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: keyboard-cleaner.flatpak
+          manifest-path: io.github._0thorderlogic.KeyboardCleaner.yml
+          cache-key: flatpak-builder-${{ github.sha }}
+
+      - name: Attach to GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: keyboard-cleaner.flatpak

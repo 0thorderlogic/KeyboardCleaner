@@ -1,0 +1,37 @@
+app-id: io.github._0thorderlogic.KeyboardCleaner
+runtime: org.kde.Platform
+runtime-version: 5.15-25.08
+sdk: org.kde.Sdk
+# Provides PyQt5 (incl. QtDBus) on top of the KDE runtime.
+base: com.riverbankcomputing.PyQt.BaseApp
+base-version: 5.15-25.08
+command: keyboard-cleaner
+finish-args:
+  # The lock is an X11 keyboard grab, so the app needs X11 (XWayland on Wayland,
+  # where the app explains that locking isn't possible and disables itself).
+  - --socket=x11
+  - --share=ipc
+  # Block the power/suspend/hibernate keys while locked (logind inhibitor).
+  - --system-talk-name=org.freedesktop.login1
+build-options:
+  env:
+    BASEAPP_REMOVE_WEBENGINE: '1'
+cleanup-commands:
+  - /app/cleanup-BaseApp.sh
+modules:
+  - name: keyboard-cleaner
+    buildsystem: simple
+    build-commands:
+      - QT_QPA_PLATFORM=offscreen python3 -m unittest -v test_keyboard_lock
+      - install -Dm755 keyboard_lock.py /app/bin/keyboard-cleaner
+      - install -Dm644 keyboard-cleaner.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 LICENSE /app/share/licenses/${FLATPAK_ID}/LICENSE
+    sources:
+      - type: file
+        path: keyboard_lock.py
+      - type: file
+        path: test_keyboard_lock.py
+      - type: file
+        path: keyboard-cleaner.desktop
+      - type: file
+        path: LICENSE

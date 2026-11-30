@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Keyboard Cleaner
+GenericName=Keyboard Lock
+Comment=Temporarily lock the keyboard to clean it
+Exec=keyboard-cleaner
+Icon=input-keyboard
+Terminal=false
+Categories=Utility;
+Keywords=lock;keyboard;clean;
