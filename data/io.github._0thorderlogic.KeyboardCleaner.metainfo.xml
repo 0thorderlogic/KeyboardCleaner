@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github._0thorderlogic.KeyboardCleaner</id>
+  <name>Keyboard Cleaner</name>
+  <summary>Temporarily lock the keyboard to clean it</summary>
+  <developer id="io.github._0thorderlogic">
+    <name>Aryan Singh</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>Keyboard Cleaner locks your keyboard for 30 seconds, 1 minute, 2 minutes or until
+      you unlock it, so you can wipe the keys without typing into your apps. The mouse and
+      touchpad keep working, so you can always unlock early.</p>
+    <p>While locked, the power, suspend and hibernate keys are blocked too. The lock is released
+      automatically when the timer ends or if the app closes, so you can never get stuck.</p>
+    <p>Locking needs an X11 session (for example Plasma X11). On Wayland the app explains why
+      locking is not possible.</p>
+  </description>
+  <launchable type="desktop-id">io.github._0thorderlogic.KeyboardCleaner.desktop</launchable>
+  <url type="homepage">https://github.com/0thorderlogic/keyboard-lock-linux</url>
+  <url type="bugtracker">https://github.com/0thorderlogic/keyboard-lock-linux/issues</url>
+  <url type="vcs-browser">https://github.com/0thorderlogic/keyboard-lock-linux</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/0thorderlogic/keyboard-lock-linux/v1.3.0/data/screenshot.png</image>
+      <caption>Choose how long to lock the keyboard</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.3.0" date="2026-12-11">
+      <description><p>Add an About dialog.</p></description>
+    </release>
+    <release version="1.2.0" date="2026-12-01"/>
+  </releases>
+</component>

@@ -21,12 +21,27 @@ import sys
 
 from PyQt5.QtCore import QEvent, Qt, QTimer
 from PyQt5.QtDBus import QDBusConnection, QDBusInterface, QDBusMessage
-from PyQt5.QtWidgets import (QApplication, QHBoxLayout, QLabel, QPushButton,
-                             QVBoxLayout, QWidget)
+from PyQt5.QtWidgets import (QApplication, QHBoxLayout, QLabel, QMessageBox,
+                             QPushButton, QVBoxLayout, QWidget)
+
+__version__ = "1.3.0"
 
 
 _KEY_EVENTS = (QEvent.KeyPress, QEvent.KeyRelease, QEvent.ShortcutOverride)
 _INHIBIT_WHAT = "handle-power-key:handle-suspend-key:handle-hibernate-key"
+
+ABOUT_HTML = f"""
+<h3>Keyboard Cleaner {__version__}</h3>
+<p>Temporarily lock the keyboard so you can clean it.</p>
+<p>Made by <b>Aryan Singh</b><br>
+Email: <a href="mailto:sanket@a115.xyz">sanket@a115.xyz</a><br>
+GitHub: <a href="https://github.com/0thorderlogic">github.com/0thorderlogic</a><br>
+Website: <a href="https://0thorderlogic.github.io">0thorderlogic.github.io</a></p>
+<p><b>Donations are not welcome.</b> Please don't send money &mdash; this app
+is free and always will be, and I will never ask you to pay for it. If someone
+asks you to donate in my name, it isn't me.</p>
+<p>Released under the MIT License.</p>
+"""
 
 
 class KeyboardLock(QWidget):
@@ -66,6 +81,10 @@ class KeyboardLock(QWidget):
         layout.addWidget(self.toggle_btn)
         layout.addWidget(QLabel("Use the mouse/touchpad to unlock early.",
                                 alignment=Qt.AlignCenter))
+        # Not usable while locked: a dialog would take focus from the grab.
+        self.about_btn = QPushButton("About")
+        self.about_btn.clicked.connect(self.show_about)
+        layout.addWidget(self.about_btn, alignment=Qt.AlignRight)
 
         self.timer = QTimer(self, interval=1000, timeout=self._tick)
         self.watchdog = QTimer(self, interval=500, timeout=self._check_grab)
@@ -170,6 +189,9 @@ class KeyboardLock(QWidget):
                         "Keep this window visible while cleaning.")
 
     # --- display ----------------------------------------------------------
+    def show_about(self):
+        QMessageBox.about(self, "About Keyboard Cleaner", ABOUT_HTML)
+
     def _refresh(self):
         text, color, button = (
             ("Keyboard LOCKED", "#d9534f", "Unlock now") if self.locked
@@ -177,6 +199,7 @@ class KeyboardLock(QWidget):
         self.status.setText(text)
         self.status.setStyleSheet(f"font: bold 16pt; color: {color};")
         self.toggle_btn.setText(button)
+        self.about_btn.setEnabled(not self.locked)
         self.info.setText(self.message)
         self.info.setVisible(bool(self.message))
         self._refresh_countdown()

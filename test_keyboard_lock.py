@@ -200,6 +200,22 @@ class KeyboardLockTest(unittest.TestCase):
         self.w.unlock()
         self.assertFalse(self.w.locked)
 
+    # --- About ------------------------------------------------------------
+    def test_about_shows_contact_and_no_donations(self):
+        with mock.patch.object(keyboard_lock.QMessageBox, "about") as about:
+            self.button("About").click()
+        text = about.call_args.args[2]
+        for part in ("Aryan Singh", "sanket@a115.xyz",
+                     "github.com/0thorderlogic", "0thorderlogic.github.io",
+                     "Donations are not welcome"):
+            self.assertIn(part, text)
+
+    def test_about_disabled_while_locked(self):
+        self.w.lock(0)
+        self.assertFalse(self.w.about_btn.isEnabled())
+        self.w.unlock()
+        self.assertTrue(self.w.about_btn.isEnabled())
+
     # --- Wayland ----------------------------------------------------------
     def test_wayland_disables_locking_with_explanation(self):
         with mock.patch.dict(os.environ, {"XDG_SESSION_TYPE": "wayland"}):

@@ -26,6 +26,8 @@ modules:
       - install -Dm755 keyboard_lock.py /app/bin/keyboard-cleaner
       - install -Dm644 keyboard-cleaner.desktop /app/share/applications/${FLATPAK_ID}.desktop
       - install -Dm644 LICENSE /app/share/licenses/${FLATPAK_ID}/LICENSE
+      - install -Dm644 data/${FLATPAK_ID}.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - install -Dm644 data/${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
     sources:
       - type: file
         path: keyboard_lock.py
@@ -35,3 +37,6 @@ modules:
         path: keyboard-cleaner.desktop
       - type: file
         path: LICENSE
+      - type: dir
+        path: data
+        dest: data
