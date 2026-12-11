@@ -31,5 +31,5 @@ modules:
     sources:
       - type: git
         url: https://github.com/0thorderlogic/KeyboardCleaner.git
-        tag: v1.3.0
-        commit: 64f086bf5238f89a01a87050a5939fe708362669
+        tag: v1.3.1
+        commit: fa3e3023ca3b4e873bd672fdc39afb4d9d1b6680

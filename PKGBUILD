@@ -8,7 +8,7 @@ url='https://github.com/0thorderlogic/KeyboardCleaner'
 license=('MIT')
 depends=('python' 'python-pyqt5')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('a1ad114c6af348dac0d71073e70c39d316957abb0bb01925ccf9da0a34ec1f26')
 
 _appid=io.github._0thorderlogic.KeyboardCleaner
 
