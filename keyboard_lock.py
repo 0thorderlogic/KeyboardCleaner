@@ -24,7 +24,7 @@ from PyQt5.QtDBus import QDBusConnection, QDBusInterface, QDBusMessage
 from PyQt5.QtWidgets import (QApplication, QHBoxLayout, QLabel, QMessageBox,
                              QPushButton, QVBoxLayout, QWidget)
 
-__version__ = "1.3.0"
+__version__ = "1.3.1"
 
 
 _KEY_EVENTS = (QEvent.KeyPress, QEvent.KeyRelease, QEvent.ShortcutOverride)
