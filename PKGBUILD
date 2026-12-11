@@ -8,7 +8,7 @@ url='https://github.com/0thorderlogic/keyboard-lock-linux'
 license=('MIT')
 depends=('python' 'python-pyqt5')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('239025ef2b03a804b0a73781564655b040755a76aee91f80faf1f32ce31bceb5')
 
 _appid=io.github._0thorderlogic.KeyboardCleaner
 

@@ -1,0 +1,13 @@
+pkgbase = keyboard-cleaner
+	pkgdesc = Temporarily lock the keyboard (mouse/touchpad keep working) so you can clean it
+	pkgver = 1.3.0
+	pkgrel = 1
+	url = https://github.com/0thorderlogic/keyboard-lock-linux
+	arch = any
+	license = MIT
+	depends = python
+	depends = python-pyqt5
+	source = keyboard-cleaner-1.3.0.tar.gz::https://github.com/0thorderlogic/keyboard-lock-linux/archive/refs/tags/v1.3.0.tar.gz
+	sha256sums = 239025ef2b03a804b0a73781564655b040755a76aee91f80faf1f32ce31bceb5
+
+pkgname = keyboard-cleaner
